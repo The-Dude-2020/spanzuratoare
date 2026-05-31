@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spanzuratoare</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Background mountains -->
+  <div class="bg-mountains">
+    <div class="mountain m1"></div>
+    <div class="mountain m2"></div>
+    <div class="mountain m3"></div>
+  </div>
+  <div class="bg-snow"></div>
+  <div class="bg-sky"></div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <h1>🐱 Spanzuratoare</h1>
+      <div id="category" class="category-badge"></div>
+    </header>
+
+    <!-- Game Area -->
+    <div class="game-area">
+
+      <!-- Gallows SVG -->
+      <div class="gallows-container">
+        <svg id="gallowsSvg" viewBox="0 0 200 220" width="200" height="220">
+          <!-- Base frame (always visible) -->
+          <line x1="20" y1="210" x2="180" y2="210" stroke="#8B4513" stroke-width="6" stroke-linecap="round"/>
+          <line x1="50" y1="210" x2="50" y2="20" stroke="#8B4513" stroke-width="6" stroke-linecap="round"/>
+          <line x1="50" y1="20" x2="140" y2="20" stroke="#8B4513" stroke-width="6" stroke-linecap="round"/>
+          <line x1="140" y1="20" x2="140" y2="50" stroke="#8B4513" stroke-width="4" stroke-linecap="round"/>
+          <!-- Cross brace -->
+          <line x1="50" y1="60" x2="90" y2="20" stroke="#8B4513" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- Body parts (hidden initially, shown by JS) -->
+          <g id="part-head" class="body-part" style="display:none">
+            <circle cx="140" cy="70" r="20" fill="none" stroke="#FF6B35" stroke-width="4"/>
+            <!-- South Park style face -->
+            <circle cx="133" cy="66" r="3" fill="#2D2D2D"/>
+            <circle cx="147" cy="66" r="3" fill="#2D2D2D"/>
+            <path d="M132 78 Q140 84 148 78" fill="none" stroke="#2D2D2D" stroke-width="2"/>
+          </g>
+          <g id="part-body" class="body-part" style="display:none">
+            <line x1="140" y1="90" x2="140" y2="150" stroke="#FF6B35" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g id="part-larm" class="body-part" style="display:none">
+            <line x1="140" y1="110" x2="110" y2="140" stroke="#FF6B35" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g id="part-rarm" class="body-part" style="display:none">
+            <line x1="140" y1="110" x2="170" y2="140" stroke="#FF6B35" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g id="part-lleg" class="body-part" style="display:none">
+            <line x1="140" y1="150" x2="115" y2="190" stroke="#FF6B35" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g id="part-rleg" class="body-part" style="display:none">
+            <line x1="140" y1="150" x2="165" y2="190" stroke="#FF6B35" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Word Display -->
+      <div class="word-display">
+        <div id="wordLetters" class="word-letters"></div>
+      </div>
+
+      <!-- Lives -->
+      <div class="lives-bar">
+        <span class="lives-label">Vieti:</span>
+        <div id="livesHearts" class="hearts"></div>
+      </div>
+    </div>
+
+    <!-- Virtual Keyboard -->
+    <div class="keyboard">
+      <div class="keyboard-row" id="row1">
+        <button data-key="Q">Q</button>
+        <button data-key="W">W</button>
+        <button data-key="E">E</button>
+        <button data-key="R">R</button>
+        <button data-key="T">T</button>
+        <button data-key="Y">Y</button>
+        <button data-key="U">U</button>
+        <button data-key="I">I</button>
+        <button data-key="O">O</button>
+        <button data-key="P">P</button>
+      </div>
+      <div class="keyboard-row" id="row2">
+        <button data-key="A">A</button>
+        <button data-key="S">S</button>
+        <button data-key="D">D</button>
+        <button data-key="F">F</button>
+        <button data-key="G">G</button>
+        <button data-key="H">H</button>
+        <button data-key="J">J</button>
+        <button data-key="K">K</button>
+        <button data-key="L">L</button>
+      </div>
+      <div class="keyboard-row" id="row3">
+        <button data-key="Z">Z</button>
+        <button data-key="X">X</button>
+        <button data-key="C">C</button>
+        <button data-key="V">V</button>
+        <button data-key="B">B</button>
+        <button data-key="N">N</button>
+        <button data-key="M">M</button>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button id="resetBtn" class="btn-reset">🔄 Joc Nou</button>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="overlay" class="overlay" style="display:none">
+      <div class="overlay-content">
+        <div id="overlayEmoji" class="overlay-emoji"></div>
+        <h2 id="overlayTitle"></h2>
+        <p id="overlayWord"></p>
+        <button id="overlayReset" class="btn-primary">Joaca Din Nou</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

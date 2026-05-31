@@ -1,0 +1,21 @@
+services:
+  hangman:
+    build: .
+    container_name: hangman
+    ports:
+      - "3030:3030"
+    restart: unless-stopped
+    volumes:
+      - /usr/share/zoneinfo/Europe/Bucharest:/etc/localtime:ro
+      - /usr/share/zoneinfo:/usr/share/zoneinfo:ro
+      - /etc/timezone:/etc/timezone:ro
+    environment:
+      TZ: Europe/Bucharest
+    labels:
+      - "com.centurylinklabs.watchtower.disable=true"
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    external: true

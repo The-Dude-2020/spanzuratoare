@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Base -->
+  <line x1="10" y1="118" x2="118" y2="118"/>
+  <!-- Pole -->
+  <line x1="30" y1="118" x2="30" y2="10"/>
+  <!-- Cross beam -->
+  <line x1="30" y1="10" x2="90" y2="10"/>
+  <!-- Rope -->
+  <line x1="90" y1="10" x2="90" y2="30"/>
+  <!-- Head -->
+  <circle cx="90" cy="46" r="14" fill="none"/>
+  <!-- Body -->
+  <line x1="90" y1="60" x2="90" y2="90"/>
+  <!-- Arms -->
+  <line x1="90" y1="70" x2="70" y2="85"/>
+  <line x1="90" y1="70" x2="110" y2="85"/>
+  <!-- Legs -->
+  <line x1="90" y1="90" x2="76" y2="110"/>
+  <line x1="90" y1="90" x2="104" y2="110"/>
+</svg>
