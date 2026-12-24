@@ -1,7 +1,7 @@
 export default {
   'Personaje': {
     usor: `Făt-Frumos, Ileana Cosânzeana, împărat, împărăteasă, prinț, prințesă, rege, regină, zână, pitic,
-      uriaș, moșneag, babă, voinic, cioban, Muma Pădurii, Prâslea, Harap-Alb, vrăjitoare`,
+      uriaș, moșneag, Baba Cloanța, voinic, cioban, Muma Pădurii, Prâslea, Harap-Alb, vrăjitoare`,
     greu: `Greuceanu, crai, crăiasă, domniță, pețitor, sfetnic, străjer, vornic, Setilă, Flămânzilă, Gerilă,
       Ochilă, Spânul, Sânziană, Zâna Zorilor, Păsărilă, Statu-Palmă-Barbă-Cot`,
   },
