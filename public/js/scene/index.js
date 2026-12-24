@@ -8,12 +8,13 @@ import { getTheme } from './themes/index.js';
 
 const LAND = GROUND - (man.SOLE + DROP);
 const RESIZE_WAIT = 160;
+const PAD = 40; // Room for shadows and for parts that leave their box.
 const CONFETTI = ['#e0454f', '#f0b429', '#2e9c9a', '#4f9d4c', '#8b4fc4', '#ffffff'];
 
 const CSS = `
 .spz{position:absolute;inset:0;overflow:hidden;pointer-events:none;user-select:none;contain:strict;isolation:isolate}
 .spz div{position:absolute;left:0;top:0}
-.spz svg{position:absolute;left:0;top:0;display:block;overflow:visible}
+.spz svg,.spz canvas{position:absolute;left:0;top:0;display:block;overflow:visible}
 .spz .lyr{will-change:transform,opacity}
 .spz .s1{filter:drop-shadow(1px 2px 1.2px rgba(25,18,45,.30))}
 .spz .s2{filter:drop-shadow(2px 4px 3px rgba(25,18,45,.34))}
@@ -59,8 +60,37 @@ function div(parent, className = '') {
   return el;
 }
 
-function draw(parent, [x, y, w, hh], s, markup) {
+function draw(parent, box, s, markup, pad = 0) {
+  const [x, y, w, hh] = box;
   parent.innerHTML = `<svg width="${w * s}" height="${hh * s}" viewBox="${x} ${y} ${w} ${hh}">${markup}</svg>`;
+  bake(parent, [x - pad, y - pad, w + 2 * pad, hh + 2 * pad], s, markup, pad);
+}
+
+const SHADOW = (id, dx, dy, blur, alpha) => `<filter id="${id}" x="-50%" y="-50%" width="200%" height="200%">`
+  + `<feDropShadow dx="${dx}" dy="${dy}" stdDeviation="${blur}" flood-color="rgb(25,18,45)" flood-opacity="${alpha}"/></filter>`;
+const PICTURE_DEFS = `<defs>${SHADOW('f1', 1, 2, 1.2, 0.3)}${SHADOW('f2', 2, 4, 3, 0.34)}${SHADOW('f3', 0, -3, 6, 0.24)}</defs>`
+  + '<style>.s1{filter:url(#f1)}.s2{filter:url(#f2)}.s3{filter:url(#f3)}'
+  + 'text{font-family:Ubuntu,"Trebuchet MS",system-ui,sans-serif}</style>';
+
+// Some browsers compute every paper shadow again on each frame. A finished picture only moves.
+async function bake(parent, [x, y, w, hh], s, markup, pad) {
+  const svg = parent.firstChild;
+  const k = s * Math.min(2, window.devicePixelRatio || 1);
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.ceil(w * k);
+  canvas.height = Math.ceil(hh * k);
+  const picture = new Image();
+  picture.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas.width}" height="${canvas.height}" viewBox="${x} ${y} ${canvas.width / k} ${canvas.height / k}">${PICTURE_DEFS}${markup}</svg>`)}`;
+  try {
+    await picture.decode();
+    canvas.getContext('2d').drawImage(picture, 0, 0);
+  } catch {
+    return; // The drawing itself stays.
+  }
+  if (parent.firstChild !== svg) return;
+  Object.assign(canvas.style, { left: `${-pad * s}px`, top: `${-pad * s}px`, width: `${canvas.width / k * s}px`, height: `${canvas.height / k * s}px` });
+  svg.replaceWith(canvas);
 }
 
 // A layer for a box in scene units, turning around a pivot.
@@ -71,7 +101,7 @@ function layer(parent, box, s, pivot, markup) {
     left: `${x * s}px`, top: `${y * s}px`, width: `${w * s}px`, height: `${hh * s}px`,
     transformOrigin: `${(pivot[0] - x) * s}px ${(pivot[1] - y) * s}px`,
   });
-  draw(el, box, s, markup);
+  draw(el, box, s, markup, PAD);
   return el;
 }
 
@@ -216,7 +246,7 @@ export function createScene(element, { theme: themeId } = {}) {
       if (view.drawn[name] === value) return;
       view.drawn[name] = value;
       h.reseed(4242 + name.length * 71 + name.charCodeAt(name.length - 1));
-      draw(el, box, view.geo.s, markup());
+      draw(el, box, view.geo.s, markup(), PAD);
     };
     const makers = {
       legL: () => man.leg(look, -1), legR: () => man.leg(look, 1), torso: () => man.torso(look), belt: () => man.belt(look),

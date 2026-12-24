@@ -52,5 +52,5 @@ export function grain() {
   const layer = document.createElement('div');
   layer.id = 'grain';
   layer.style.background = `url(${canvas.toDataURL()})`;
-  document.body.append(layer);
+  document.getElementById('card').append(layer);
 }

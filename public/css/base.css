@@ -25,7 +25,7 @@ body {
 
 #scene { position: fixed; inset: 0; overflow: hidden; }
 
-#grain { position: fixed; inset: 0; z-index: 5; pointer-events: none; mix-blend-mode: multiply; opacity: .55; }
+#grain { position: absolute; inset: 0; z-index: 5; pointer-events: none; mix-blend-mode: multiply; opacity: .55; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
