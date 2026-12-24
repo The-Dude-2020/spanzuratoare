@@ -1,14 +1,14 @@
 services:
   hangman:
     build: .
+    image: hangman-hangman
     container_name: hangman
     ports:
       - "3030:3030"
     restart: unless-stopped
-    volumes:
-      - /usr/share/zoneinfo/Europe/Bucharest:/etc/localtime:ro
-      - /usr/share/zoneinfo:/usr/share/zoneinfo:ro
-      - /etc/timezone:/etc/timezone:ro
+    read_only: true
+    init: true
+    mem_limit: 256m
     environment:
       TZ: Europe/Bucharest
     labels:
