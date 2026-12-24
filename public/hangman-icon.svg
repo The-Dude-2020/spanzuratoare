@@ -1,20 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Base -->
-  <line x1="10" y1="118" x2="118" y2="118"/>
-  <!-- Pole -->
-  <line x1="30" y1="118" x2="30" y2="10"/>
-  <!-- Cross beam -->
-  <line x1="30" y1="10" x2="90" y2="10"/>
-  <!-- Rope -->
-  <line x1="90" y1="10" x2="90" y2="30"/>
-  <!-- Head -->
-  <circle cx="90" cy="46" r="14" fill="none"/>
-  <!-- Body -->
-  <line x1="90" y1="60" x2="90" y2="90"/>
-  <!-- Arms -->
-  <line x1="90" y1="70" x2="70" y2="85"/>
-  <line x1="90" y1="70" x2="110" y2="85"/>
-  <!-- Legs -->
-  <line x1="90" y1="90" x2="76" y2="110"/>
-  <line x1="90" y1="90" x2="104" y2="110"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#6fb7e3"/>
+  <path d="M0 52q16-8 32-3t32-2v7q-4 10-14 10H14Q2 62 0 52z" fill="#fff"/>
+  <path d="M10 56V9h34v7H18v40z" fill="#a9693a"/>
+  <path d="M39 16v9" stroke="#d9ac6c" stroke-width="3"/>
+  <circle cx="39" cy="35" r="12" fill="#f6cfa4"/>
+  <path d="M26 31q2-13 13-13t13 13z" fill="#2c9c99"/>
+  <path d="M29 47h20l3 10H26z" fill="#c2395b"/>
+  <circle cx="35" cy="35" r="3" fill="#fff"/><circle cx="44" cy="35" r="3" fill="#fff"/>
+  <circle cx="35.5" cy="35.5" r="1.4" fill="#2b2d4a"/><circle cx="43.5" cy="35.5" r="1.4" fill="#2b2d4a"/>
+  <path d="M35 42q4 3 8 0" fill="none" stroke="#2b2d4a" stroke-width="2" stroke-linecap="round"/>
 </svg>
