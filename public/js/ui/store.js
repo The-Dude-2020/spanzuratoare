@@ -1,5 +1,6 @@
 const SENT = 300;
 const KEPT = 1000;
+const GAME_ID = /^[\w-]{1,64}$/;
 
 /* Choices survive a reload. Memory is the fallback when the browser blocks storage. */
 export function createStore(storage) {
@@ -25,7 +26,10 @@ export function createStore(storage) {
     }
   };
   return {
-    gameId: () => read('spz.game'),
+    gameId() {
+      const id = read('spz.game');
+      return GAME_ID.test(id) ? id : null;
+    },
     setGameId: id => write('spz.game', id),
     theme: () => read('spz.theme'),
     setTheme: id => write('spz.theme', id),

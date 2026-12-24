@@ -48,3 +48,9 @@ test('survives broken or blocked storage', () => {
   corrupt.setItem('spz.seen.munte', '{oops');
   assert.deepEqual(createStore(corrupt).seen('munte'), []);
 });
+
+test('a damaged game id counts as no game', () => {
+  for (const [saved, expected] of [['..', null], ['x'.repeat(9000), null], [null, null], ['f2e774eb-5419-488c-a44a-c9d42688d664', 'f2e774eb-5419-488c-a44a-c9d42688d664']]) {
+    assert.equal(createStore({ getItem: () => saved, setItem() {} }).gameId(), expected);
+  }
+});

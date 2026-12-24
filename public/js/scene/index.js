@@ -8,6 +8,7 @@ import { getTheme } from './themes/index.js';
 
 const LAND = GROUND - (man.SOLE + DROP);
 const RESIZE_WAIT = 160;
+const MAX_PIXELS = 4e6;
 const PAD = 40; // Room for shadows and for parts that leave their box.
 const CONFETTI = ['#e0454f', '#f0b429', '#2e9c9a', '#4f9d4c', '#8b4fc4', '#ffffff'];
 
@@ -75,7 +76,9 @@ const PICTURE_DEFS = `<defs>${SHADOW('f1', 1, 2, 1.2, 0.3)}${SHADOW('f2', 2, 4, 
 // Some browsers compute every paper shadow again on each frame. A finished picture only moves.
 async function bake(parent, [x, y, w, hh], s, markup, pad) {
   const svg = parent.firstChild;
-  const k = s * Math.min(2, window.devicePixelRatio || 1);
+  // Large sharp screens get fewer pixels per picture, or the memory use explodes.
+  const room = Math.max(1, Math.sqrt(MAX_PIXELS / (window.innerWidth * window.innerHeight)));
+  const k = s * Math.min(2, window.devicePixelRatio || 1, room);
   const canvas = document.createElement('canvas');
   canvas.width = Math.ceil(w * k);
   canvas.height = Math.ceil(hh * k);
@@ -84,11 +87,11 @@ async function bake(parent, [x, y, w, hh], s, markup, pad) {
     `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas.width}" height="${canvas.height}" viewBox="${x} ${y} ${canvas.width / k} ${canvas.height / k}">${PICTURE_DEFS}${markup}</svg>`)}`;
   try {
     await picture.decode();
+    if (parent.firstChild !== svg || !parent.isConnected) return;
     canvas.getContext('2d').drawImage(picture, 0, 0);
   } catch {
     return; // The drawing itself stays.
   }
-  if (parent.firstChild !== svg) return;
   Object.assign(canvas.style, { left: `${-pad * s}px`, top: `${-pad * s}px`, width: `${canvas.width / k * s}px`, height: `${canvas.height / k * s}px` });
   svg.replaceWith(canvas);
 }

@@ -116,7 +116,8 @@ document.addEventListener('keydown', event => {
   event.preventDefault();
   guess(letter);
 });
-document.addEventListener('pointerdown', () => sound.unlock());
+// Safari on a phone accepts the click, not the pointerdown.
+for (const type of ['pointerdown', 'click']) document.addEventListener(type, () => sound.unlock());
 // A mouse or finger click must not leave the focus behind: a later Enter would press that button again.
 document.addEventListener('click', event => {
   if (event.detail > 0) event.target.closest('button')?.blur();

@@ -24,6 +24,7 @@ test('keeps words up to 13 letters on one line', () => {
   assert.equal(columns(wordGroups({ cells: cellsOf('FĂT-FRUMOS'), status: 'playing' })), 10);
   assert.equal(columns(wordGroups({ cells: cellsOf('CASA CU NOUĂ FERESTRE'), status: 'playing' })), 13);
   assert.equal(columns(wordGroups({ cells: cellsOf('ABCDEFGHIJKLMNOPQRSTUVWX'), status: 'playing' })), 24);
+  assert.equal(columns(wordGroups({ cells: cellsOf('SUPRAVEGHETOR NECUNOSCUT'), status: 'playing' })), 14);
 });
 
 test('describes the last guess for the eye and the ear', () => {

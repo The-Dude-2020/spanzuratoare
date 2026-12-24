@@ -21,7 +21,7 @@ export function wordGroups({ cells, status, word }) {
 export function columns(groups) {
   const total = groups.reduce((sum, group) => sum + group.length + (group.space ? 1 : 0), 0);
   if (total <= LINE) return total;
-  return Math.max(LINE, ...groups.map(group => group.length));
+  return Math.max(LINE, ...groups.map(group => group.length + (group.space ? 1 : 0)));
 }
 
 export const livesText = lives => (lives === 1 ? 'O viață rămasă.' : `${lives} vieți rămase.`);

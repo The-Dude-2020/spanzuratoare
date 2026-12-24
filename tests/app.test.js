@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { createApp } from '../server/app.js';
+import { clientKey, createApp } from '../server/app.js';
 
 async function start(t, options, { remoteAddress } = {}) {
   const app = createApp(options);
@@ -135,4 +135,12 @@ test('a public address cannot forge X-Forwarded-For', async (t) => {
   const call = await start(t, { limits: { newGamesPerMinute: 1 } }, { remoteAddress: '198.51.100.7' });
   const statuses = await flood(call, 2, (i) => ({ 'X-Forwarded-For': `203.0.113.${i}` }));
   assert.deepEqual(statuses, [201, 429]);
+});
+
+test('the limit counts one IPv6 /64 as one client', () => {
+  assert.equal(clientKey('2001:db8:1:2:aaaa::1'), clientKey('2001:0db8:1:2:bbbb:1:2:3'));
+  assert.notEqual(clientKey('2001:db8:1:2::1'), clientKey('2001:db8:1:3::1'));
+  assert.equal(clientKey('::1'), '0:0:0:0');
+  assert.equal(clientKey('::ffff:203.0.113.7'), '::ffff:203.0.113.7');
+  assert.equal(clientKey('203.0.113.7'), '203.0.113.7');
 });

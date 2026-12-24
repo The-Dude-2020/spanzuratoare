@@ -39,6 +39,16 @@ function toGameError(err) {
   return new GameError(500, 'server-error', 'Ceva nu a mers. Mai încearcă.');
 }
 
+// One home gets a whole /64 of IPv6 addresses, so the limit counts the /64.
+export function clientKey(ip = '') {
+  if (!ip.includes(':') || ip.includes('.')) return ip;
+  const [head, tail] = ip.split('%')[0].split('::');
+  const left = head ? head.split(':') : [];
+  const right = tail ? tail.split(':') : [];
+  const zeros = tail === undefined ? 0 : 8 - left.length - right.length;
+  return [...left, ...Array(zeros).fill('0'), ...right].slice(0, 4).map((part) => parseInt(part, 16).toString(16)).join(':');
+}
+
 export function createApp({ now = Date.now, random = Math.random, limits = {} } = {}) {
   const store = createStore({ now, random, limits });
   const rate = createRateLimit({ now, max: limits.newGamesPerMinute ?? 40 });
@@ -67,9 +77,10 @@ export function createApp({ now = Date.now, random = Math.random, limits = {} } 
 
   api.get('/health', (req, res) => res.json({ ok: true }));
   api.post('/games', (req, res) => {
-    rate.check(req.ip);
+    const client = clientKey(req.ip);
+    rate.check(client);
     const game = store.create(req.body);
-    rate.add(req.ip);
+    rate.add(client);
     res.status(201).json(game);
   });
   api.get('/games/:id', (req, res) => res.json(store.get(req.params.id)));
