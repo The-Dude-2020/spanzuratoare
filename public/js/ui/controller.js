@@ -128,6 +128,8 @@ export function createController({ api, store, prefs, onChange }) {
   }
 
   async function newDuo(secret) {
+    // A refused secret leaves the screen as it was, so a shown retry must keep working.
+    const shown = { error: state.error, again };
     begin();
     const mine = epoch;
     try {
@@ -137,8 +139,10 @@ export function createController({ api, store, prefs, onChange }) {
       return { ok: true };
     } catch (error) {
       if (mine !== epoch) return { ok: false, stale: true };
-      state.busy = false;
+      Object.assign(state, { busy: false, error: shown.error });
+      again = shown.again;
       emit('idle');
+      if (!state.game && !state.error) newGame();
       return { ok: false, message: message(error) };
     }
   }

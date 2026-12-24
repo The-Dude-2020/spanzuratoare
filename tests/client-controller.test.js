@@ -167,3 +167,25 @@ test('uses relative URLs and turns failures into one error type', async () => {
   await assert.rejects(createApi(reply(502, undefined)).get('1'), { network: true });
   await assert.rejects(createApi(async () => { throw new TypeError('down'); }).get('1'), { network: true });
 });
+
+test('keeps the retry button alive after a refused secret', async () => {
+  const { controller, calls } = setup();
+  controller.newGame();
+  calls[0].reject(new ApiError({ network: true }));
+  await tick();
+  const answer = controller.newDuo('casa');
+  calls[1].reject(new ApiError({ network: true }));
+  await answer;
+  assert.equal(controller.state.error, 'Nu pot ajunge la joc. Mai încearcă.');
+  controller.retry();
+  assert.equal(calls.length, 3);
+});
+
+test('loads a game when a refused secret interrupted the first one', async () => {
+  const { controller, calls } = setup();
+  controller.newGame();
+  const answer = controller.newDuo('casa');
+  calls[1].reject(new ApiError({ status: 400, code: 'bad-secret', message: 'Nu.' }));
+  await answer;
+  assert.equal(calls[2].name, 'create');
+});

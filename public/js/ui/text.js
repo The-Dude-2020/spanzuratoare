@@ -38,8 +38,8 @@ export function statusFor(game, { letter, hint } = {}) {
   let said = shown;
   const used = game.used.find(u => u.letter === letter);
   if (hint) {
-    shown = 'Uite, o literă în dar!';
-    said = 'Indiciul a deschis o literă.';
+    shown = 'O literă în plus, o viață în minus.';
+    said = 'Indiciul a deschis o literă și a costat o viață.';
   } else if (used) {
     shown = used.hit ? `Da, ${letter} este în cuvânt!` : `${letter} nu este. Mai încearcă.`;
     said = `Litera ${letter} ${used.hit ? 'este' : 'nu este'} în cuvânt.`;
