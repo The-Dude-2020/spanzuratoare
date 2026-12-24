@@ -57,6 +57,7 @@
   transform: rotate(-1.5deg);
   clip-path: polygon(1% 6%, 30% 0, 66% 5%, 99% 0, 100% 94%, 70% 100%, 34% 95%, 0 100%);
 }
+#category { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #category:empty { visibility: hidden; }
 #menu-open { min-height: 38px; padding: 4px 14px; flex: none; margin-left: auto; }
 
@@ -198,6 +199,10 @@
   #hint small { font-size: 11px; }
   #keys { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px 4px; }
   .key { font-size: 19px; }
+}
+
+@media (orientation: portrait) and (max-width: 420px) {
+  #category .prefix { display: none; }
 }
 
 @media (orientation: portrait) and (min-width: 600px) {

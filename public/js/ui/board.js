@@ -36,7 +36,8 @@ export function createBoard(root) {
   return {
     render({ game, busy, error, notice }, change) {
       renderWord(game);
-      category.textContent = !game ? '' : game.twoPlayers ? 'Cuvântul prietenului' : `Categoria: ${game.category}`;
+      // A narrow phone hides the prefix, so that a long category stays on one line.
+      category.replaceChildren(...(!game ? [] : game.twoPlayers ? [game.category] : [element('span', 'prefix', 'Categoria: '), game.category]));
 
       const lives = game ? game.maxMisses - game.misses : 0;
       const total = game?.maxMisses ?? 6;
