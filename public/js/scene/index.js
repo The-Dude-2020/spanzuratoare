@@ -186,7 +186,7 @@ export function createScene(element, { theme: themeId } = {}) {
         const r = h.rnd(...spec.size);
         const colour = spec.colors[i % spec.colors.length];
         const one = spec.shape ? spec.shape(h, r, colour) : h.dot(0, 0, r, colour, h.rnd(0.55, 0.95));
-        const turn = h.rnd(0, 360);
+        const turn = spec.turn === false ? 0 : h.rnd(0, 360);
         // A wrapping sheet holds two copies, one screen apart.
         for (const dy of float ? [0] : [0, H]) markup += h.group(x, y + dy, 1, one, turn);
       }

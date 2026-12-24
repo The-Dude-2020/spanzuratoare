@@ -10,8 +10,8 @@ Add it to `themes/index.js` in menu order. Change no engine file. Read `munte.js
 - `gallows`: `{ wood, dark, decor?(h) }`. `decor` draws snow, webs, lanterns or ground props at the foot.
 - `man`: colours `skin, hair?, brow?, sleeve, sleeveStripe?, mitten, cuff?, leg, legStripe?, boot, bootTrim?`,
   `harness?: { strap, back, stitch, buckle, width }`, and drawings `hat(h)`, `torso(h)`, `print?(h)`, `scarf(h)`.
-- `particles`: `{ motion: 'fall'|'rise'|'float', count, colors, size: [min, max], speed: [min, max], sway, shape?(h, r, colour) }`.
-  Speed is in px/s. `shape` draws one particle around (0, 0), without shadow class (`c: ''`).
+- `particles`: `{ motion: 'fall'|'rise'|'float', count, colors, size: [min, max], speed: [min, max], sway, turn?, shape?(h, r, colour) }`.
+  Speed is in px/s. `turn: false` keeps every particle upright. `shape` draws one particle around (0, 0), without shadow class (`c: ''`).
 - `confetti?`: list of colours for the win.
 - `scene(ctx)`: returns the background markup, or `[back, front]`. Sprites are drawn between the two.
 
@@ -48,8 +48,8 @@ Use few sprites (at most about 8). Put static things in `back` or `front`.
 Own characters only. No religious symbols, blood, skull text or caricature. No emoji. No external files or fonts.
 
 ## Look at it
-1. Serve `public/` with any static server.
-2. Open `scene-demo.html?theme=<id>&misses=0` … `6`, then add `&lose=1` or `&win=1`.
+1. Start the game with `npm start`.
+2. Open the menu and select the theme. Play a won game and a lost game.
 3. Check 1366x768, 390x844, 360x640 and 844x390.
 
 ## Checklist
