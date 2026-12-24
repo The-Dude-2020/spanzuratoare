@@ -3,8 +3,9 @@ import munte from './munte.js';
 import halloween from './halloween.js';
 import craciun from './craciun.js';
 import paste from './paste.js';
+import furtuna from './furtuna.js';
 
-export const THEMES = [munte, halloween, craciun, paste];
+export const THEMES = [munte, halloween, craciun, paste, furtuna];
 
 export function getTheme(id) {
   return THEMES.find((theme) => theme.id === id) ?? THEMES[0];
