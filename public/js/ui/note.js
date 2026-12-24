@@ -10,8 +10,9 @@ export function createNote(root, { onAgain, onRetry }) {
 
   button.addEventListener('click', () => action?.());
 
-  function open(label, onClick, ...content) {
-    text.replaceChildren(...content);
+  function open(label, onClick, message = '') {
+    text.textContent = message;
+    text.hidden = !message;
     button.textContent = label;
     action = onClick;
     note.hidden = false;
@@ -43,9 +44,7 @@ export function createNote(root, { onAgain, onRetry }) {
       // The player sees the man and the full word before the slip appears.
       timer = setTimeout(() => {
         card.classList.add('ended');
-        const word = document.createElement('strong');
-        word.textContent = game.word;
-        open('Joacă din nou', () => onAgain(game), 'Cuvântul:', word);
+        open('Joacă din nou', () => onAgain(game));
       }, DELAY);
     },
   };

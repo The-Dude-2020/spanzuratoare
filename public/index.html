@@ -63,7 +63,7 @@
       <p id="duo-help">Scrie un cuvânt. Prietenul nu se uită!</p>
       <label for="secret">Cuvântul secret</label>
       <div class="secret-row">
-        <input id="secret" type="password" maxlength="24" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-describedby="duo-help duo-error">
+        <input id="secret" class="masked" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-describedby="duo-help duo-error">
         <button id="secret-show" class="paper-button" type="button" aria-pressed="false">Arată</button>
       </div>
       <p id="duo-error" role="alert"></p>
@@ -73,7 +73,7 @@
       </div>
     </form>
     <div id="handoff" hidden>
-      <h2 id="handoff-title">Dă-i telefonul prietenului</h2>
+      <h2 id="handoff-title">E rândul prietenului!</h2>
       <button id="handoff-ok" class="paper-button accent" type="button">Sunt gata, ghicesc!</button>
     </div>
   </dialog>

@@ -143,7 +143,6 @@
   animation: note .35s cubic-bezier(.3, 1.6, .5, 1) both;
 }
 #note p { font-weight: 800; font-size: 20px; line-height: 1.3; }
-#note strong { display: block; font-size: 28px; overflow-wrap: anywhere; }
 @keyframes note { from { transform: scale(.7); opacity: 0; } }
 
 @media (orientation: landscape) and (max-width: 1000px) {
@@ -177,7 +176,6 @@
   .key { font-size: 18px; }
   #note { gap: 6px; }
   #note p { font-size: 15px; }
-  #note strong { font-size: 21px; }
   #note .paper-button { min-height: 36px; }
 }
 

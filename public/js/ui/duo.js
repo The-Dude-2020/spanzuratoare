@@ -10,12 +10,13 @@ export function createDuo(root, { create, onBack }) {
   let afterEnd = false;
 
   function reveal(visible) {
-    input.type = visible ? 'text' : 'password';
+    // A password field makes the browser offer to save the word.
+    input.classList.toggle('masked', !visible);
     show.textContent = visible ? 'Ascunde' : 'Arată';
     show.setAttribute('aria-pressed', String(visible));
   }
 
-  show.addEventListener('click', () => reveal(input.type === 'password'));
+  show.addEventListener('click', () => reveal(input.classList.contains('masked')));
   input.addEventListener('input', () => { error.textContent = ''; });
   form.addEventListener('submit', async e => {
     e.preventDefault();

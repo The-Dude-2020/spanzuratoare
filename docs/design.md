@@ -60,5 +60,5 @@ Store: memory, id from `crypto.randomUUID`, 24 h after the last use, at most 5,0
 - One request at a time; an answer for an older game is thrown away. Reload restores the game (id in localStorage). A lost game on the server starts a new game with the text „Am pornit un joc nou.” Network errors show „Nu pot ajunge la joc. Mai încearcă.” with a button.
 - End: all letters shown, the man visible for at least 1.5 s, then a small paper note that does not cover him, with the word and „Joacă din nou”, focused, Enter works.
 - Screen reader: a status line with `aria-live`, for example „Litera E este în cuvânt. 3 vieți rămase.”
-- Menu: theme, level, sound, „Doi jucători”. Two players: hidden input (with show button), then „Dă-i telefonul prietenului” screen, then the game. No repeated controls on the page.
+- Menu: theme, level, sound, „Doi jucători”. Two players: hidden input (with show button), then „E rândul prietenului!” screen, then the game. No repeated controls on the page.
 - Sounds: made with Web Audio in code (paper tap, rope creak, hit, miss, win, lose), one mute button, kept. Start only after a gesture.

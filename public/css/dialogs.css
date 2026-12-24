@@ -45,6 +45,7 @@ dialog .paper-button { flex: none; }
 #duo-form, #handoff { display: flex; flex-direction: column; gap: 10px; text-align: center; }
 #duo-form label { font-weight: 800; }
 .secret-row { display: flex; gap: 8px; }
+#secret.masked { -webkit-text-security: disc; }
 #secret {
   flex: 1;
   min-width: 0;
@@ -72,5 +73,6 @@ dialog .paper-button { flex: none; }
   #menu > :not(h2, #themes) { grid-column: 2; }
   fieldset span { min-height: 36px; font-size: 14px; }
   #duo-form { gap: 6px; }
-  #secret { min-height: 40px; }
+  #secret.masked { -webkit-text-security: disc; }
+#secret { min-height: 40px; }
 }
