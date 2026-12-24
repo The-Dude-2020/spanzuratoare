@@ -1,3 +1,5 @@
 node_modules/
+.superpowers/
+.worktrees/
+.env
 *.log
-repomix-output.xml
